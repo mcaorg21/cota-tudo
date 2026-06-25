@@ -2,27 +2,18 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import api from "./api.js";
-import path from "path";
-import { fileURLToPath } from "url";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = new Hono();
 
 app.route("/api", api);
 
 if (process.env.NODE_ENV === "production") {
-  const clientDir = path.resolve(__dirname, "../client");
-
   app.use(
     "/*",
-    serveStatic({
-      root: clientDir,
-      rewriteRequestPath: (p) => p,
-    })
+    serveStatic({ root: "./dist/client" })
   );
 
-  app.get("*", serveStatic({ root: clientDir, path: "/index.html" }));
+  app.get("*", serveStatic({ root: "./dist/client", path: "/index.html" }));
 }
 
 const port = parseInt(process.env.PORT || "3000", 10);
