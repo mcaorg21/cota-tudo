@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /nova-cotacao
+Disallow: /cotacao/
+Disallow: /admin/
+
+Sitemap: https://cotatudo.mocha.app/sitemap.xml
